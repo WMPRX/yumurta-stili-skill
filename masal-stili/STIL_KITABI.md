@@ -36,7 +36,7 @@ Kurgunun yapısı tanıtım montajıdır:
 - **Mini yay (4 çekim):** heves → kontrol kaybı → sahte huzur → kaotik doruk.
 - **Nefes açan kapanış:** sıcak ve geniş bir manzara planı.
 
-Motor: `engine/src/kamera.js` (`Shots`). Her çekim bir `{ t, pos:[from,to], look:[from,to], fov:[from,to], roll:[from,to], ease, orbit }` girdisi; bir çekim, bir sonrakinin `t`'sinde sert kesmeyle biter. `ease: 'accel'` doruktaki hızlanan itmeyi verir, `kick(t, güç, süre)` darbe sarsıntısını.
+Motor: `engine/src/kamera.js` (`Shots`). Her çekim bir `{ t, pos:[from,to], look:[from,to], fov:[from,to], roll:[from,to], ease, orbit }` girdisi; bir çekim, bir sonrakinin `t`'sinde sert kesmeyle biter. Varsayılan `ease` doğrusaldır (kamera çekim boyunca sabit hızla kayar; referansta durağan kare yalnızca ≈ %30); `ease: 'accel'` doruktaki hızlanan itmeyi verir, `kick(t, güç, süre)` darbe sarsıntısını.
 
 ## 3. Karakter
 
@@ -131,4 +131,11 @@ Hepsi 3B dünyanın içine yerleştirilmiş grafik 2B öğelerdir (`fx.js`):
 
 ## 10. Örnek video ile karşılaştırma
 
-Bölüm 12'deki tablo, örnek hikâye **Kazan**'ın aynı araçla (`tools/olc.py`) ölçülmüş sayılarını referansın yanına koyar.
+Aşağıdaki tablo, örnek hikâye **Kazan**'ın aynı araçla (`tools/olc.py`, yarım boy taslaktan) ölçülmüş sayılarını referansın yanına koyar. Kendi hikâyen için:
+
+```
+python tools/olc.py stories/<ad>/out/<ad>_x0.5.mp4 analiz/veri/olcu_<ad>.json
+python tools/karsilastir.py analiz/veri/olcu_referans.json analiz/veri/olcu_<ad>.json
+```
+
+TABLO_BURAYA

@@ -63,8 +63,9 @@ The measured and observed style is in `STIL_KITABI.md`; read it before writing a
    node render.mjs <name> --stills=<one second per shot> --scale=.5
    node render.mjs <name> --scale=.5
    python ../tools/olc.py ../stories/<name>/out/<name>_x0.5.mp4 ../analiz/veri/olcu_<name>.json
+   python ../tools/karsilastir.py ../analiz/veri/olcu_referans.json ../analiz/veri/olcu_<name>.json
    ```
-   Compare with `analiz/veri/olcu_referans.json` (STIL_KITABI §2, §6). Then watch the draft from start to end.
+   The second command prints both measurements side by side (STIL_KITABI §2, §6, §10). Too static a camera, thin ink, a vignette darker than 0.45 or too little violet are the usual misses. Note that a full-frame colour flash or a face swap in a big close-up can count as an extra cut. Then watch the draft from start to end.
 9. **Final.** `node render.mjs <name>` writes `stories/<name>/out/<name>.mp4` (crf 16; with `audio/mix.wav`, AAC 256k).
 
 Setup: `cd engine && npm install`; ffmpeg; Chrome or Chromium (`CHROME_PATH`). Python 3 with numpy for `tools/olc.py`. As root (containers) the renderer adds `--no-sandbox` itself; without a GPU Chrome uses SwiftShader (about 1 s per frame at half size, 4 s at full).

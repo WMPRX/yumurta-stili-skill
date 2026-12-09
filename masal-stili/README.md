@@ -22,6 +22,7 @@ Bu klasör, verilen bir referans animasyonun tarzını bir skill hâline getirir
 | `stories/kazan/` | Örnek hikâye (`story.js`, oyuncular `CAST` içinde) |
 | `stories/ifade-sayfasi/` | Bir hikâyenin bütün karakterlerini bütün ifadelerle tek sayfada gösterir |
 | `tools/olc.py` | Bir videonun stil ölçüleri: kesmeler, kamera, ton, renk aileleri, çizgi, vinyet |
+| `tools/karsilastir.py` | İki ölçümü yan yana Markdown tablo olarak verir |
 | `tools/kelime_saat.py`, `zarf.py`, `bosluk_kes.py` | İsteğe bağlı seslendirme için (yumurta stilindekiyle aynı) |
 
 ## Kurulum

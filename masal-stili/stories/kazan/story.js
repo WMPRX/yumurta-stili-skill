@@ -60,7 +60,7 @@ const cams = new Shots([
 ], { fps: FPS }).kick(8.9, 1.2, .6).kick(11.67, 1.4, .5).kick(9.53, .5, .25);
 
 // ---------------------------------------------------------------- per-shot look (grade)
-const NIGHT = { sat: 1.12, vignette: .62, lift: [.012, .004, .024], bloom: .8 };
+const NIGHT = { sat: 1.12, vignette: .48, lift: [.012, .004, .024], bloom: .8 };
 const LOOKS = [
   { ...NIGHT, focus: .78, coc: 7, range: .5 },
   { ...NIGHT },
@@ -68,7 +68,7 @@ const LOOKS = [
   { ...NIGHT, focus: 2.4, coc: 6, range: 1.2, bloom: .95 },
   { ...NIGHT, focus: .8, coc: 7, range: .45 },
   { ...NIGHT, bloom: .95 },
-  { ...NIGHT, vignette: .55 },
+  { ...NIGHT, vignette: .42 },
   { ...NIGHT, sat: 1.2, vignette: .72, vigColor: [.3, .04, .08], tint: [1.05, .55, .6], lift: [.03, .0, .01], focus: 2.2, coc: 5, range: 1.4 },
   { sat: 1.08, vignette: .45, vigColor: [.45, .3, .5], lift: [.02, .012, .03], bloom: .7, focus: 3, coc: 2.5, range: 6 },
 ];
@@ -350,7 +350,7 @@ export function frame(t, ctx) {
 
   // ---------------- look
   const look = { ...LOOKS[i] };
-  if (i === 1) { const f = pulse(t, 2.37, 2.55); look.flash = .42 * f; look.flashColor = [1, .74, 1]; look.bloom = .8 + .6 * f; }
+  if (i === 1) { const f = pulse(t, 2.37, 2.55); look.flash = .28 * f; look.flashColor = [1, .74, 1]; look.bloom = .8 + .6 * f; }
   if (i === 5) { const f = pulse(t, 7.9, 8.15); look.flash = .25 * f; look.flashColor = [1, .97, .8]; look.bloom = .95 + 1.2 * f; }
   if (i === 7) { const f = pulse(t, 11.62, 11.82); look.flash = .7 * f; look.flashColor = [1, .15, .2]; }
   if (i === 6) look.focus = 2.2;

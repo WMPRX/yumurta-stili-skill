@@ -25,7 +25,7 @@ export class Shots {
   index(t) { let i = 0; while (i + 1 < this.s.length && this.s[i + 1].t <= t) i++; return i; }
   at(t) {
     const i = this.index(t), a = this.s[i], t1 = this.s[i + 1]?.t ?? a.end ?? a.t + 2;
-    const x = Math.min(1, Math.max(0, (t - a.t) / (t1 - a.t))), e = (ease[a.ease] || ease.inOut)(x);
+    const x = Math.min(1, Math.max(0, (t - a.t) / (t1 - a.t))), e = (ease[a.ease] || ease.linear)(x);
     const pair = (v, d) => v == null ? d : Array.isArray(v) && Array.isArray(v[0]) ? v[0].map((q, k) => q + (v[1][k] - q) * e) : v;
     const num = (v, d) => v == null ? d : Array.isArray(v) ? v[0] + (v[1] - v[0]) * e : v;
     let pos = pair(a.pos, [0, 1, 3]);
