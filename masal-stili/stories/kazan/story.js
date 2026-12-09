@@ -17,7 +17,16 @@ import { Shots } from '../../engine/src/kamera.js';
 import { blinkAt } from '../../engine/src/yuz.js';
 
 export const NAME = 'kazan', FPS = 30, DUR = 17.53, SIZE = [1920, 1080], WORDS = false;
-export const LOOK = ['findik', 'bilge'];
+// the cast (also read by stories/ifade-sayfasi: node render.mjs ifade-sayfasi --cast=kazan --stills=0)
+export const CAST = {
+  findik: { name: 'Fındık', hair: { color: '#8a3a2e', style: 'curly' }, iris: '#2f7a62',
+    hat: { type: 'cap', color: '#c8692e', band: '#f0dcae', goggles: true, bend: [.22, -.06], patches: 1, patchColor: '#8a4a9a' },
+    robe: { color: '#2f7f86', sleeve: '#2f7f86', apron: '#e2b25a', patches: 1, patchColor: '#c0563a', seed: 3 },
+    scarf: '#c2453a', boots: '#7a4a2a', belt: '#5a3a24', bottles: ['#ff5aa0', '#5affc8', '#ffd25a'], rimColor: '#ffb36a' },
+  bilge: { name: 'Usta Bilge', hair: { color: '#e6e2f2', style: 'bob' }, ears: 'elf', beard: '#f2eef8', glasses: true, iris: '#3a3a7a', eyeH: 52,
+    hat: { type: 'witch', color: '#26367a', band: '#d8a640', bend: [-.14, -.1], tall: .52, pattern: 'stars', accent: '#e8c25a' },
+    robe: { color: '#203f80', len: 'long', pattern: 'swirls', accent: '#e8c25a', trim: '#d8a640', seed: 7 }, rimColor: '#ffb36a' },
+};
 // cue sheet for audio/mix.py (the reference is silent; a score is optional)
 export const CUES = [
   { t: .0, type: 'bubble', dur: 1.4 }, { t: 2.3, type: 'shimmer', dur: .6 }, { t: 2.37, type: 'whoosh' }, { t: 3.6, type: 'gasp' },
@@ -209,13 +218,7 @@ export async function setup(ctx) {
   const { scene, cam, H } = ctx;
   scene.background = new THREE.Color('#120a1c');
   A = workshop(scene); B = balcony(scene);
-  fin = new Chibi(scene, { hair: { color: '#8a3a2e', style: 'curly' }, iris: '#2f7a62',
-    hat: { type: 'cap', color: '#c8692e', band: '#f0dcae', goggles: true, bend: [.22, -.06], patches: 1, patchColor: '#8a4a9a' },
-    robe: { color: '#2f7f86', sleeve: '#2f7f86', apron: '#e2b25a', patches: 1, patchColor: '#c0563a', seed: 3 },
-    scarf: '#c2453a', boots: '#7a4a2a', belt: '#5a3a24', bottles: ['#ff5aa0', '#5affc8', '#ffd25a'], rimColor: '#ffb36a' });
-  bil = new Chibi(scene, { hair: { color: '#e6e2f2', style: 'bob' }, ears: 'elf', beard: '#f2eef8', glasses: true, iris: '#3a3a7a', eyeH: 52,
-    hat: { type: 'witch', color: '#26367a', band: '#d8a640', bend: [-.14, -.1], tall: .52, pattern: 'stars', accent: '#e8c25a' },
-    robe: { color: '#203f80', len: 'long', pattern: 'swirls', accent: '#e8c25a', trim: '#d8a640', seed: 7 }, rimColor: '#ffb36a' });
+  fin = new Chibi(scene, CAST.findik); bil = new Chibi(scene, CAST.bilge);
   spoonM = fin.hold(0, P.spoon({ len: .62 })); spoonM.rotation.x = .3;
   staffM = bil.hold(0, P.staff({ h: 1.0, color: '#9ad8ff' })); staffM.position.y = -.05;
   bookM = new THREE.Group(); const bkMesh = new THREE.Mesh(new THREE.BoxGeometry(.2, .03, .15), new THREE.MeshLambertMaterial({ color: '#7a2a4a' })); bookM.add(bkMesh);

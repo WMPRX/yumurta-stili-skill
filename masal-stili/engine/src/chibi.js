@@ -121,7 +121,8 @@ export class Chibi {
     // hair: a back mass and chunky leaf-shaped locks over the brow
     const hc = opt.hair?.color || '#3d4a8a', style = opt.hair?.style || 'spiky';
     if (style !== 'none') {
-      const hm = M('#ffffff', painted({ base: hc, seed: 61, lines: 6 }));
+      const light = new THREE.Color(hc).getHSL({}).l > .7;          // pale hair: fewer, softer strokes or it looks dirty
+      const hm = M('#ffffff', painted({ base: hc, seed: 61, lines: light ? 2 : 6 }));
       const sph = (lat, lon, r) => new THREE.Vector3(Math.sin(lon) * Math.cos(lat) * R * 1.06 * r, Math.sin(lat) * R * .9 * r, Math.cos(lon) * Math.cos(lat) * R * .98 * r);
       // back and crown: everything but a window over the face
       const back = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 22, Math.PI / 2 + .95, Math.PI * 2 - 1.9, 0, Math.PI * (style === 'spiky' ? .62 : .7)), hm);
@@ -147,7 +148,6 @@ export class Chibi {
     if (opt.beard) {                                             // a pointed wedge that starts BELOW the drawn mouth (the mouth stays visible)
       const len = .22, b = new THREE.Mesh(bendCone(.095, len, [0, .05], 16, 6), M('#ffffff', painted({ base: opt.beard, seed: 67, lines: 9 })));
       b.rotation.x = Math.PI; b.position.set(0, -R * .62 - len / 2 + .015, R * .72); b.scale.set(1, 1, .42); this.head.add(b); this.beard = b;
-      [-1, 1].forEach(k => { const m = new THREE.Mesh(new THREE.ConeGeometry(.02, .09, 6), b.material); m.rotation.z = k * 1.9; m.position.set(k * .045, -R * .36, R * .9); m.scale.z = .5; this.head.add(m); });  // mustache ends
     }
     // hat
     const hat = opt.hat || { type: 'none' };

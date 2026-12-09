@@ -9,3 +9,4 @@ Then read `STIL_KITABI.md` and the report in `analiz/` for whatever you are abou
 - New stories go in `stories/<name>/`. The user gives the topic and, later, their recorded voice file.
 - Setup: `cd engine && npm install`, `pip install -r requirements.txt`, ffmpeg and Google Chrome (or set `CHROME_PATH`).
 - Reply to the user in their language (usually Turkish).
+- A second, self-contained skill lives in `masal-stili/` (chibi characters with drawn faces in a hand-painted 3D world). When the user asks for "masal stili", read `masal-stili/SKILL.md` instead and work inside that folder.

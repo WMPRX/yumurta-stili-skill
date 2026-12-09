@@ -14,6 +14,8 @@ Remotion, React, Blender ya da yapay zekâ video üreticisi yok. Sadece Claude (
 
 ▶ **Bitmiş video:** [`ornek/is-odasi.mp4`](ornek/is-odasi.mp4) (1080×1920, sesli, 9 MB)
 
+> **İkinci stil: [`masal-stili/`](masal-stili/README.md).** Yüzleri çizili chibi karakterler, elle boyanmış 3B bir dünyada; mor-siyah mürekkep, sıcak mum ışığı, 2 saniyede bir sert kesme. Kendi `SKILL.md`, stil kitabı, motoru ve örnek hikâyesiyle (Kazan) ayrı bir skill.
+
 ## İçindekiler
 
 | Yol | Ne |
