@@ -182,7 +182,7 @@ export class Post {
     this.ink = quad(INK_FRAG, {
       tColor: { value: null }, tDepth: { value: null }, tNormal: { value: null }, res: { value: res },
       near: { value: .05 }, far: { value: 400 }, inkColor: { value: new THREE.Color('#120a16') },
-      inkPx: { value: 3.4 * U }, inkStrength: { value: .95 }, boil: { value: 0 },
+      inkPx: { value: 4.2 * U }, inkStrength: { value: .95 }, boil: { value: 0 },
       depthThresh: { value: .03 }, normalThresh: { value: .45 },
     });
     this.lens = quad(LENS_FRAG, { tColor: { value: null }, tDepth: { value: null }, res: { value: res }, near: { value: .05 }, far: { value: 400 },
@@ -192,7 +192,7 @@ export class Post {
     this.blur = quad(BLUR_FRAG, { tColor: { value: null }, dir: { value: new THREE.Vector2() } });
     this.final = quad(FINAL_FRAG, {
       tComp: { value: null }, tB0: { value: null }, tB1: { value: null }, tB2: { value: null }, tB3: { value: null }, tB4: { value: null }, res: { value: res },
-      bloom: { value: .8 }, sat: { value: 1.15 }, lift: { value: new THREE.Vector3(.012, .004, .02) }, vignette: { value: .5 }, shadeTint: { value: new THREE.Vector3(.9, .7, 1.12) },
+      bloom: { value: .8 }, sat: { value: 1.15 }, lift: { value: new THREE.Vector3(.012, .004, .02) }, vignette: { value: .5 }, shadeTint: { value: new THREE.Vector3(.88, .62, 1.2) },
       vigColor: { value: new THREE.Vector3(.32, .2, .42) }, contrast: { value: 1.04 }, flash: { value: 0 }, flashColor: { value: new THREE.Vector3(1, 1, 1) },
       tint: { value: new THREE.Vector3(1, 1, 1) }, grain: { value: .012 }, seed: { value: 0 },
     });
@@ -233,7 +233,7 @@ export class Post {
     const iu = this.ink.m.uniforms;
     iu.tColor.value = this.rtWorld.texture; iu.tDepth.value = this.rtWorld.depthTexture; iu.tNormal.value = this.rtNormal.texture;
     iu.near.value = cam.near; iu.far.value = cam.far;
-    iu.inkStrength.value = look.ink ?? .95; iu.inkPx.value = (look.inkPx ?? 3.4) * U;
+    iu.inkStrength.value = look.ink ?? .95; iu.inkPx.value = (look.inkPx ?? 4.2) * U;
     iu.boil.value = look.boil ? Math.floor(t * look.boil) * 1.7 : 0;     // boil: lines re-drawn n times a second (0 = still)
     r.setRenderTarget(this.rtInk); r.render(this.ink.s, this.fsCam);
 
@@ -257,7 +257,7 @@ export class Post {
     }
     const fu = this.final.m.uniforms;
     fu.tComp.value = this.rtComp.texture; fu.tB0.value = B[0].a.texture; fu.tB1.value = B[1].a.texture; fu.tB2.value = B[2].a.texture; fu.tB3.value = B[3].a.texture; fu.tB4.value = B[4].a.texture;
-    fu.bloom.value = look.bloom ?? .8; fu.sat.value = look.sat ?? 1.15; fu.vignette.value = look.vignette ?? .5; fu.shadeTint.value.set(...(look.shadeTint ?? [.9, .7, 1.12]));
+    fu.bloom.value = look.bloom ?? .8; fu.sat.value = look.sat ?? 1.15; fu.vignette.value = look.vignette ?? .5; fu.shadeTint.value.set(...(look.shadeTint ?? [.88, .62, 1.2]));
     fu.contrast.value = look.contrast ?? 1.04; fu.flash.value = look.flash ?? 0; fu.grain.value = look.grain ?? .012; fu.seed.value = (t * 37.13) % 97;
     fu.flashColor.value.set(...(look.flashColor ?? [1, 1, 1])); fu.vigColor.value.set(...(look.vigColor ?? [.32, .2, .42]));
     fu.lift.value.set(...(look.lift ?? [.012, .004, .02])); fu.tint.value.set(...(look.tint ?? [1, 1, 1]));

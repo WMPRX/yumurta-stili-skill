@@ -35,50 +35,50 @@
  "cekim_ortanca_sn": 1.43,
  "tekrar_kare_pct": 0.0,
  "kamera": {
-  "duran_pct": 59.4,
+  "duran_pct": 58.3,
   "kayma_p50_px640": 0.0,
   "kayma_p90_px640": 2.0,
-  "itme_pct": 11.3,
-  "cekme_pct": 28.2,
+  "itme_pct": 10.5,
+  "cekme_pct": 30.1,
   "zoom_p50_pct_kare": 0.0
  },
  "ton": {
   "y_p1": 0.017,
-  "y_p5": 0.056,
-  "y_p25": 0.126,
-  "y_p50": 0.203,
-  "y_p75": 0.346,
-  "y_p95": 0.631,
-  "y_p99": 0.787,
-  "kontrast": 0.575,
-  "koyu_pct": 10.4,
+  "y_p5": 0.052,
+  "y_p25": 0.117,
+  "y_p50": 0.202,
+  "y_p75": 0.344,
+  "y_p95": 0.635,
+  "y_p99": 0.791,
+  "kontrast": 0.583,
+  "koyu_pct": 12.3,
   "parlak_pct": 0.21
  },
  "renk": {
-  "s_p50": 0.651,
-  "s_p90": 0.954,
-  "sicak_pct": 75.2,
-  "soguk_pct": 4.8,
-  "mor_pct": 16.6,
+  "s_p50": 0.676,
+  "s_p90": 0.953,
+  "sicak_pct": 69.6,
+  "soguk_pct": 5.1,
+  "mor_pct": 22.0,
   "en_koyu_rgb": [
    8,
    0,
    5
   ],
   "en_acik_rgb": [
-   224,
-   238,
-   207
+   221,
+   239,
+   208
   ]
  },
  "aile": {
-  "kirmizi": 70.6,
-  "sari-turuncu": 4.4,
+  "kirmizi": 65.7,
+  "sari-turuncu": 3.8,
   "yesil": 3.3,
-  "camgobegi": 0.9,
-  "mavi": 4.1,
-  "mor-pembe": 16.6
+  "camgobegi": 0.8,
+  "mavi": 4.4,
+  "mor-pembe": 22.0
  },
- "cizgi_pct": 0.47,
- "vinyet": 0.339
+ "cizgi_pct": 0.64,
+ "vinyet": 0.36
 }

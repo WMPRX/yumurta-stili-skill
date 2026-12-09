@@ -40,11 +40,11 @@ const T = [0, 1.43, 3.13, 4.93, 6.30, 7.40, 9.53, 11.60, 15.20, 17.53];
 const BX = 100;                                       // the balcony set lies far away in x
 const cams = new Shots([
   // 1 hook: Fındık stirring, lit green from below, past the cauldron's rim; truck left + slow push
-  { t: T[0], pos: [[.62, .74, .78], [.42, .76, .64]], look: [[.12, .84, -.62], [.13, .86, -.62]], fov: [36, 33], roll: [1.5, .5] },
+  { t: T[0], pos: [[.68, .74, .86], [.4, .77, .6]], look: [[.12, .84, -.62], [.13, .86, -.62]], fov: [38, 30], roll: [1.5, .5] },
   // 2 wide: the crystal drops in, a pillar of light; Dutch, slow pull
-  { t: T[1], pos: [[2.2, 1.45, 2.9], [2.45, 1.55, 3.2]], look: [[-.1, .95, -.5], [-.1, 1.0, -.5]], fov: [40, 43], roll: [-4.5, -5] },
+  { t: T[1], pos: [[2.05, 1.4, 2.7], [2.55, 1.6, 3.35]], look: [[-.1, .95, -.5], [-.1, 1.02, -.5]], fov: [38, 45], roll: [-4.5, -5] },
   // 3 Bilge looks up from his book, past a soft candle in front; push + truck right
-  { t: T[2], pos: [[-.95, .98, .55], [-1.05, .96, .38]], look: [[-1.85, .98, -1.15], [-1.86, .97, -1.15]], fov: [30, 27] },
+  { t: T[2], pos: [[-.92, .98, .6], [-1.07, .96, .36]], look: [[-1.85, .98, -1.15], [-1.86, .97, -1.15]], fov: [32, 25] },
   // 4 scale jump: from behind them, the foam rises; pull back + tilt up
   { t: T[3], pos: [[.15, .62, 2.35], [.25, .66, 2.75]], look: [[0, 1.05, -.2], [0, 1.55, -.2]], fov: [52, 56], roll: [2, 3], ease: 'out' },
   // 5 Fındık: three faces in 1.1 s; push + slight pan
@@ -52,15 +52,15 @@ const cams = new Shots([
   // 6 Bilge's bolt: low angle, Dutch right, gradual push + tilt up, shake after the hit
   { t: T[5], pos: [[-1.95, .38, 1.75], [-1.7, .42, 1.45]], look: [[-.5, 1.15, -.2], [-.5, 1.35, -.2]], fov: [46, 41], roll: [6, 7], ease: 'in' },
   // 7 Fındık in the foam: high angle, Dutch, slow pull with a little roll
-  { t: T[6], pos: [[.85, 1.75, 1.6], [1.0, 1.95, 1.85]], look: [[.05, .45, -.1], [.05, .45, -.1]], fov: [38, 40], roll: [7.5, 5.5] },
+  { t: T[6], pos: [[.78, 1.68, 1.5], [1.05, 2.0, 1.95]], look: [[.05, .45, -.1], [.05, .45, -.1]], fov: [35, 42], roll: [7.5, 5.5] },
   // 8 red climax: an accelerating push from full figure to an extreme close-up of Bilge
   { t: T[7], pos: [[-.6, .7, 1.9], [-1.06, .9, -.35]], look: [[-1.05, .62, -.95], [-1.08, .9, -.95]], fov: [42, 30], roll: [-5, -1], ease: 'accel' },
   // 9 dusk balcony: behind them, pull back and crane up
-  { t: T[8], pos: [[BX + .5, 1.2, 2.6], [BX + .7, 1.9, 3.6]], look: [[BX + .1, 1.1, -3], [BX + .1, 1.2, -3]], fov: [44, 46], end: DUR },
+  { t: T[8], pos: [[BX + .5, 1.2, 2.6], [BX + .7, 1.9, 3.6]], look: [[BX + .1, 1.1, -3], [BX + .1, 1.2, -3]], fov: [40, 48], end: DUR },
 ], { fps: FPS }).kick(8.9, 1.2, .6).kick(11.67, 1.4, .5).kick(9.53, .5, .25);
 
 // ---------------------------------------------------------------- per-shot look (grade)
-const NIGHT = { sat: 1.12, vignette: .48, lift: [.012, .004, .024], bloom: .8 };
+const NIGHT = { sat: 1.02, vignette: .3, lift: [.012, .004, .024], bloom: .8 };
 const LOOKS = [
   { ...NIGHT, focus: .78, coc: 7, range: .5 },
   { ...NIGHT },
@@ -68,9 +68,9 @@ const LOOKS = [
   { ...NIGHT, focus: 2.4, coc: 6, range: 1.2, bloom: .95 },
   { ...NIGHT, focus: .8, coc: 7, range: .45 },
   { ...NIGHT, bloom: .95 },
-  { ...NIGHT, vignette: .42 },
-  { ...NIGHT, sat: 1.2, vignette: .72, vigColor: [.3, .04, .08], tint: [1.05, .55, .6], lift: [.03, .0, .01], focus: 2.2, coc: 5, range: 1.4 },
-  { sat: 1.08, vignette: .45, vigColor: [.45, .3, .5], lift: [.02, .012, .03], bloom: .7, focus: 3, coc: 2.5, range: 6 },
+  { ...NIGHT, vignette: .26 },
+  { ...NIGHT, sat: 1.1, vignette: .55, vigColor: [.3, .04, .08], tint: [1.05, .55, .6], lift: [.03, .0, .01], focus: 2.2, coc: 5, range: 1.4 },
+  { sat: 1.0, vignette: .3, vigColor: [.45, .3, .5], lift: [.02, .012, .03], bloom: .7, focus: 3, coc: 2.5, range: 6 },
 ];
 
 let A, B, fin, bil, kop, cau, cry, spoonM, staffM, bookM, foam, debris, streaks, bursts, sparks, dust, dustB, pillar, lamps = [], candles = [], redLights = [], winLight, keyA, hemiA, keyB, fogB;
