@@ -1,0 +1,80 @@
+{
+ "dosya": "47186442-animasyon.mp4",
+ "kare": 526,
+ "fps": 30.0,
+ "sure_sn": 17.53,
+ "boyut": [
+  640,
+  360
+ ],
+ "kesmeler": [
+  1.43,
+  3.13,
+  4.93,
+  6.3,
+  7.4,
+  9.53,
+  11.6,
+  15.2
+ ],
+ "cekim_sn": [
+  1.43,
+  1.7,
+  1.8,
+  1.37,
+  1.1,
+  2.13,
+  2.07,
+  3.6,
+  2.33
+ ],
+ "cekim_ortanca_sn": 1.8,
+ "tekrar_kare_pct": 0.0,
+ "kamera": {
+  "duran_pct": 29.8,
+  "kayma_p50_px640": 0.0,
+  "kayma_p90_px640": 2.0,
+  "itme_pct": 33.1,
+  "cekme_pct": 34.6,
+  "zoom_p50_pct_kare": 0.278
+ },
+ "ton": {
+  "y_p1": 0.016,
+  "y_p5": 0.046,
+  "y_p25": 0.099,
+  "y_p50": 0.175,
+  "y_p75": 0.316,
+  "y_p95": 0.625,
+  "y_p99": 0.797,
+  "kontrast": 0.579,
+  "koyu_pct": 17.1,
+  "parlak_pct": 0.06
+ },
+ "renk": {
+  "s_p50": 0.595,
+  "s_p90": 0.836,
+  "sicak_pct": 63.4,
+  "soguk_pct": 5.6,
+  "mor_pct": 30.4,
+  "en_koyu_rgb": [
+   5,
+   0,
+   7
+  ],
+  "en_acik_rgb": [
+   240,
+   223,
+   186
+  ]
+ },
+ "aile": {
+  "kirmizi": 46.3,
+  "sari-turuncu": 17.0,
+  "yesil": 0.7,
+  "camgobegi": 0.0,
+  "mavi": 5.6,
+  "mor-pembe": 30.4
+ },
+ "cizgi_pct": 2.11,
+ "vinyet": 0.485
+}

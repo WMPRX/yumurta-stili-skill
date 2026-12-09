@@ -1,0 +1,6 @@
+engine/node_modules/
+stories/*/out/
+stories/*/audio/*.wav
+stories/*/voice/*.wav
+stories/_*/
+__pycache__/

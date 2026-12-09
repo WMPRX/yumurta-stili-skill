@@ -1,0 +1,12 @@
+{
+  "name": "masal-stili-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chibi characters with hand-drawn faces in a low-poly, hand-painted 3D world with ink lines: three.js + Canvas 2D, frame-exact capture with puppeteer.",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "three": "0.170.0"
+  }
+}
