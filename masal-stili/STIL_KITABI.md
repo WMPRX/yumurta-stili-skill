@@ -138,4 +138,27 @@ python tools/olc.py stories/<ad>/out/<ad>_x0.5.mp4 analiz/veri/olcu_<ad>.json
 python tools/karsilastir.py analiz/veri/olcu_referans.json analiz/veri/olcu_<ad>.json
 ```
 
-TABLO_BURAYA
+| Ölçü | referans | kazan_x0.5.mp4 |
+|---|---|---|
+| Süre (sn) | 17.53 | 17.53 |
+| Çekim sayısı | 9 | 11 |
+| Çekim süresi ortancası (sn) | 1.8 | 1.43 |
+| Tekrar eden kare (%) | 0.0 | 0.0 |
+| Kameranın durduğu kareler (%) | 29.8 | 41.6 |
+| Ölçek değişimi (% / kare, ortanca) | 0.278 | 0.156 |
+| İtme / çekme (%) | 33.1 / 34.6 | 20.2 / 37.5 |
+| Yana kayma p90 (px @640) | 2.0 | 2.0 |
+| Parlaklık p5 / p50 / p95 | 0.046 / 0.175 / 0.625 | 0.056 / 0.212 / 0.646 |
+| Kontrast (p95 − p5) | 0.579 | 0.59 |
+| Koyu piksel < 0,08 (%) | 17.1 | 11.1 |
+| Doygunluk ortancası | 0.595 | 0.655 |
+| Sıcak / soğuk / mor (%) | 63.4 / 5.6 / 30.4 | 67.4 / 5.2 / 24.4 |
+| En koyu %0,5 (RGB) | 5, 0, 7 | 8, 0, 5 |
+| Mürekkep pikselleri (%) | 2.11 | 0.7 |
+| Vinyet (köşe / merkez) | 0.485 | 0.441 |
+
+Okuma notları:
+- **Çekim sayısı 11:** ölçü aracı 2,4 sn'deki pembe flaşı ve 7,17 sn'de büyük yakın plandaki yüz değişimini de kesme sayıyor; gerçek kesme sayısı 9 ve süreleri referansla aynı.
+- **Kamera:** ölçüm tam piksellik kaymaya dayanır; uzak, geniş çekimlerde (2 ve 9) yavaş hareketi göremez. Referansın 9. çekimi de %68 durağan ölçülür.
+- **Mürekkep payı:** yarım boy taslakta çizgiler 640 genişliğe küçülünce açılır ve eşiğin altında kalır; tam boyda pay artar. Daha kalın çizgi için `look.inkPx`.
+- **Koyu piksel ve mor pay** hâlâ biraz düşük: kendi hikâyende gölgeli köşeleri daha karanlık bırak, mor dolgu ışığı kullan.
